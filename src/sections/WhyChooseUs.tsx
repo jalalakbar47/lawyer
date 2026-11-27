@@ -14,7 +14,7 @@ export function WhyChooseUs() {
           {siteContent.reasons.map((item, index) => {
             const Icon = icons[index]
             return (
-              <motion.div key={item.title} className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[.025] p-6" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08 }}>
+              <motion.div key={item.title} className="relative overflow-hidden rounded-2xl border border-slate-900/10 bg-white/75 p-6 shadow-sm" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08 }}>
                 <span className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-gold/5 blur-2xl" />
                 <Icon className="relative text-gold-light" size={25} strokeWidth={1.6} aria-hidden="true" />
                 <h3 className="font-display relative mt-5 text-xl text-ivory">{item.title}</h3>

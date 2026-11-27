@@ -7,7 +7,7 @@ const icons = [Landmark, Scale, Shield, UsersRound, ReceiptText, BriefcaseBusine
 
 export function PracticeAreas() {
   return (
-    <section id="practice" className="section-pad scroll-mt-24 border-y border-white/5 bg-[#0e1a2e]">
+    <section id="practice" className="section-pad scroll-mt-24 border-y border-slate-900/5 bg-[#f1efe8]">
       <div className="section-wrap">
         <SectionHeading eyebrow={siteContent.copy.practiceEyebrow} title={siteContent.copy.practiceTitle} description={siteContent.copy.practiceDescription} centered />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

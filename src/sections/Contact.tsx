@@ -24,7 +24,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="section-pad scroll-mt-24 border-t border-white/5 bg-[#0e1a2e]">
+    <section id="contact" className="section-pad scroll-mt-24 border-t border-slate-900/5 bg-[#f1efe8]">
       <div className="section-wrap">
         <SectionHeading eyebrow={siteContent.copy.contactEyebrow} title={siteContent.copy.contactTitle} description={siteContent.copy.contactDescription} />
         <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
@@ -63,14 +63,14 @@ export function Contact() {
             <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block text-xs font-medium text-slate-300">{siteContent.copy.name}
-                  <input required name="name" autoComplete="name" className="mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-navy/70 px-4 text-sm text-ivory placeholder:text-slate-600 focus:border-gold/60 focus:outline-none" placeholder={siteContent.copy.fullName} />
+                  <input required name="name" autoComplete="name" className="mt-2 min-h-12 w-full rounded-xl border border-slate-900/10 bg-white px-4 text-sm text-ivory placeholder:text-slate-600 focus:border-gold/60 focus:outline-none" placeholder={siteContent.copy.fullName} />
                 </label>
                 <label className="block text-xs font-medium text-slate-300">{siteContent.copy.phoneNumber}
-                  <input required type="tel" name="phone" autoComplete="tel" className="mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-navy/70 px-4 text-sm text-ivory placeholder:text-slate-600 focus:border-gold/60 focus:outline-none" placeholder={siteContent.copy.contactNumber} />
+                  <input required type="tel" name="phone" autoComplete="tel" className="mt-2 min-h-12 w-full rounded-xl border border-slate-900/10 bg-white px-4 text-sm text-ivory placeholder:text-slate-600 focus:border-gold/60 focus:outline-none" placeholder={siteContent.copy.contactNumber} />
                 </label>
               </div>
               <label className="block text-xs font-medium text-slate-300">{siteContent.copy.caseType}
-                <select required name="caseType" defaultValue="" className="mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-navy/70 px-4 text-sm text-ivory focus:border-gold/60 focus:outline-none">
+                <select required name="caseType" defaultValue="" className="mt-2 min-h-12 w-full rounded-xl border border-slate-900/10 bg-white px-4 text-sm text-ivory focus:border-gold/60 focus:outline-none">
                   <option value="" disabled>{siteContent.copy.selectArea}</option>
                   {siteContent.practiceAreas.map((area) => <option key={area.title} value={area.title}>{area.title}</option>)}
                   <option value="Company registration">Company registration</option>
@@ -79,10 +79,10 @@ export function Contact() {
                 </select>
               </label>
               <label className="block text-xs font-medium text-slate-300">{siteContent.copy.messageLabel}
-                <textarea required name="message" rows={4} className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-navy/70 px-4 py-3 text-sm text-ivory placeholder:text-slate-600 focus:border-gold/60 focus:outline-none" placeholder={siteContent.copy.messagePlaceholder} />
+                <textarea required name="message" rows={4} className="mt-2 w-full resize-y rounded-xl border border-slate-900/10 bg-white px-4 py-3 text-sm text-ivory placeholder:text-slate-600 focus:border-gold/60 focus:outline-none" placeholder={siteContent.copy.messagePlaceholder} />
               </label>
               <p className="text-[11px] leading-5 text-slate-500">{siteContent.copy.privacyNote}</p>
-              <button type="submit" className="gold-gradient flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-navy transition hover:brightness-110">
+              <button type="submit" className="gold-gradient flex min-h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-[#211a09] transition hover:brightness-105">
                 {submitted ? <><FaWhatsapp size={17} aria-hidden="true" /> {siteContent.copy.openWhatsAppAgain}</> : <><Send size={16} aria-hidden="true" /> {siteContent.copy.sendWhatsApp}</>}
               </button>
             </form>

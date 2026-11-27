@@ -4,16 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: '#0b1426',
-        'navy-light': '#111f37',
-        ivory: '#f8f4e9',
+        navy: '#f8f7f3',
+        'navy-light': '#fffefa',
+        ivory: '#202a39',
         gold: {
-          DEFAULT: '#c9a227',
-          light: '#e6c65c',
+          DEFAULT: '#a77c19',
+          light: '#91680c',
+        },
+        slate: {
+          200: '#344054',
+          300: '#475467',
+          400: '#667085',
+          500: '#475467',
+          600: '#667085',
         },
       },
       backgroundImage: {
-        'gold-gradient': 'linear-gradient(110deg, #c9a227 0%, #e6c65c 54%, #f0d98a 100%)',
+        'gold-gradient': 'linear-gradient(110deg, #c49a36 0%, #e6ca82 54%, #f0dda9 100%)',
       },
     },
   },

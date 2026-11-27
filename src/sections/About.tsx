@@ -35,7 +35,7 @@ export function About() {
                 <div className="w-full">
                   <p className="text-[10px] font-bold uppercase tracking-[.17em] text-gold-light">{siteContent.copy.values}</p>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {siteContent.values.map((value) => <span key={value} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-slate-300"><Check size={12} className="text-gold-light" aria-hidden="true" />{value}</span>)}
+                    {siteContent.values.map((value) => <span key={value} className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 px-3 py-1.5 text-[11px] text-slate-300"><Check size={12} className="text-gold-light" aria-hidden="true" />{value}</span>)}
                   </div>
                 </div>
               </div>

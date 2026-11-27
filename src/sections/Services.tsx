@@ -15,7 +15,7 @@ export function Services() {
             const Icon = icons[index]
             return (
               <motion.article key={service.title} className="glass-card rounded-2xl p-7" initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .08 }}>
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gold-gradient text-navy"><Icon size={22} aria-hidden="true" /></span>
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-gold-gradient text-[#211a09]"><Icon size={22} aria-hidden="true" /></span>
                 <h3 className="font-display mt-6 text-xl text-ivory">{service.title}</h3>
                 <p className="mt-3 min-h-[4.5rem] text-sm leading-6 text-slate-400">{service.description}</p>
                 <a href="#contact" className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-gold-light">{siteContent.copy.enquireService} <ArrowUpRight size={14} aria-hidden="true" /></a>
