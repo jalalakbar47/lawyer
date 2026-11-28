@@ -2,7 +2,6 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, PhoneCall, ShieldCheck } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { siteContent } from '../data/siteContent'
-import portraitPlaceholder from '../assets/portrait-placeholder.svg'
 
 export function Hero() {
   const whatsappHref = `${siteContent.whatsapp}?text=${encodeURIComponent(siteContent.whatsappMessage)}`
@@ -63,16 +62,18 @@ export function Hero() {
           />
           <div className="relative overflow-hidden rounded-[48%] border-[5px] border-[#c9a227] bg-[#fffefa] p-2 shadow-[0_30px_90px_rgba(32,42,57,.16)]">
             <img
-              src={portraitPlaceholder}
-              width="560"
-              height="680"
+              src="/images/advocate-profile.webp"
+              width="1200"
+              height="1200"
               alt={siteContent.copy.heroImageAlt}
+              loading="eager"
+              decoding="async"
               className="hero-portrait rounded-[48%] object-cover"
             />
           </div>
           <div className="glass-card absolute -bottom-4 left-1/2 w-[min(100%-1rem,350px)] -translate-x-1/2 rounded-2xl px-5 py-4 text-center">
             <p className="font-display text-base text-ivory sm:text-lg">{siteContent.shortName}</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[.14em] text-gold-light">{siteContent.copy.portraitCaption}</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[.14em] text-gold-light">{siteContent.copy.heroLocation}</p>
           </div>
           <a href="#about" className="absolute right-0 top-[22%] hidden h-12 w-12 place-items-center rounded-full border border-gold/30 bg-navy-light text-gold-light transition hover:scale-105 sm:grid" aria-label={siteContent.copy.learnAboutAdvocate}>
             <ArrowUpRight size={20} aria-hidden="true" />
