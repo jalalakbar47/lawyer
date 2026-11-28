@@ -118,40 +118,30 @@ export function Navbar() {
             }}
           >
             <div className="absolute inset-0 bg-[#172235]/35 backdrop-blur-[2px]" />
-            <motion.aside
+            <motion.section
               ref={drawerRef}
               id="mobile-navigation"
               role="dialog"
               aria-modal="true"
               aria-label={siteContent.copy.mobileNavigation}
-              className="absolute right-0 top-0 flex h-[100dvh] w-[min(88vw,390px)] flex-col border-l border-gold/20 bg-[#fffefa] px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.25rem+env(safe-area-inset-top))] shadow-[-24px_0_70px_rgba(32,42,57,.16)]"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-x-0 top-[76px] max-h-[calc(100dvh-76px)] overflow-y-auto border-y border-gold/20 bg-[#fffefa] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 shadow-[0_24px_50px_rgba(32,42,57,.14)] sm:px-8"
+              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
-              <div className="flex items-center justify-between border-b border-slate-900/10 pb-5">
-                <a href="#top" className="font-display text-lg text-ivory" onClick={() => setMenuOpen(false)}>{siteContent.firm}</a>
-                <button
-                  type="button"
-                  className="grid h-10 w-10 place-items-center rounded-full border border-slate-900/10 text-ivory transition hover:border-gold/50 hover:bg-gold/5"
-                  aria-label={siteContent.copy.closeNavigation}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <X size={19} aria-hidden="true" />
-                </button>
-              </div>
-              <nav className="mt-5 flex-1" aria-label={siteContent.copy.mobileNavigation}>
-                <p className="eyebrow mb-3">{siteContent.copy.mobileNavigation}</p>
-                <ul className="space-y-1">
+              <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-[1fr_auto] md:items-center">
+                <nav aria-label={siteContent.copy.mobileNavigation}>
+                  <p className="eyebrow mb-3">{siteContent.copy.mobileNavigation}</p>
+                  <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
                   {navLinks.map((link, index) => (
                     <li key={link.href}>
                       <motion.a
                         href={link.href}
-                        className="group flex min-h-14 items-center justify-between rounded-xl px-4 text-base font-medium text-slate-300 transition hover:bg-gold/5 hover:text-ivory focus-visible:bg-gold/5"
-                        initial={{ opacity: 0, x: prefersReducedMotion ? 0 : 12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: prefersReducedMotion ? 0 : 0.04 * index, duration: prefersReducedMotion ? 0 : 0.2 }}
+                        className="group flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-slate-300 transition hover:bg-gold/5 hover:text-ivory focus-visible:bg-gold/5 sm:text-base"
+                        initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: prefersReducedMotion ? 0 : 0.025 * index, duration: prefersReducedMotion ? 0 : 0.16 }}
                         onClick={() => setMenuOpen(false)}
                       >
                         {link.label}
@@ -159,16 +149,17 @@ export function Navbar() {
                       </motion.a>
                     </li>
                   ))}
-                </ul>
-              </nav>
-              <div className="border-t border-slate-900/10 pt-5">
-                <p className="mb-4 text-sm leading-6 text-slate-400">{siteContent.tagline}</p>
-                <a className="gold-gradient flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-bold text-[#211a09] transition hover:brightness-105" href="#contact" onClick={() => setMenuOpen(false)}>
+                  </ul>
+                </nav>
+                <div className="border-t border-slate-900/10 pt-4 md:w-64 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                  <p className="mb-4 text-sm leading-6 text-slate-400">{siteContent.tagline}</p>
+                  <a className="gold-gradient flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-bold text-[#211a09] transition hover:brightness-105" href="#contact" onClick={() => setMenuOpen(false)}>
                   {siteContent.copy.freeConsultation}
                   <ArrowUpRight className="ml-1" size={15} aria-hidden="true" />
-                </a>
+                  </a>
+                </div>
               </div>
-            </motion.aside>
+            </motion.section>
           </motion.div>
         )}
       </AnimatePresence>
