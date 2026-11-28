@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, PhoneCall, ShieldCheck } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { siteContent } from '../data/siteContent'
@@ -6,12 +6,18 @@ import portraitPlaceholder from '../assets/portrait-placeholder.svg'
 
 export function Hero() {
   const whatsappHref = `${siteContent.whatsapp}?text=${encodeURIComponent(siteContent.whatsappMessage)}`
+  const prefersReducedMotion = useReducedMotion()
+
   return (
     <section id="top" className="relative overflow-hidden border-b border-slate-900/10">
       <div className="pointer-events-none absolute -right-36 -top-32 h-[31rem] w-[31rem] rounded-full bg-gold/10 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-blue-100/70 blur-[100px]" />
       <div className="section-wrap relative grid min-h-[min(760px,calc(100svh-76px))] items-center gap-12 py-14 sm:py-16 lg:grid-cols-[1.2fr_.8fr] lg:py-20">
-        <motion.div initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : .7 }}
+        >
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/5 px-4 py-2 text-[10px] font-semibold uppercase tracking-[.17em] text-gold-light sm:text-xs">
             <ShieldCheck size={14} aria-hidden="true" /> {siteContent.copy.heroBadge}
           </div>
@@ -39,12 +45,22 @@ export function Hero() {
         </motion.div>
         <motion.div
           className="relative mx-auto w-full max-w-[410px]"
-          initial={{ opacity: 0, scale: .96 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: .96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: .8, delay: .12 }}
+          transition={{ duration: prefersReducedMotion ? 0 : .8, delay: prefersReducedMotion ? 0 : .12 }}
         >
-          <div className="absolute inset-5 rounded-[48%] border border-gold/35" />
-          <div className="absolute -inset-2 rounded-[48%] border border-dashed border-gold/20" />
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-5 rounded-[48%] border border-gold/35"
+            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 54, ease: 'linear', repeat: Infinity }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="absolute -inset-2 rounded-[48%] border border-dashed border-gold/20"
+            animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+            transition={{ duration: 72, ease: 'linear', repeat: Infinity }}
+          />
           <div className="relative overflow-hidden rounded-[48%] border-[5px] border-[#c9a227] bg-[#fffefa] p-2 shadow-[0_30px_90px_rgba(32,42,57,.16)]">
             <img
               src={portraitPlaceholder}
@@ -56,7 +72,7 @@ export function Hero() {
           </div>
           <div className="glass-card absolute -bottom-4 left-1/2 w-[min(100%-1rem,350px)] -translate-x-1/2 rounded-2xl px-5 py-4 text-center">
             <p className="font-display text-base text-ivory sm:text-lg">{siteContent.shortName}</p>
-            <p className="mt-1 text-[10px] uppercase tracking-[.17em] text-gold-light">{siteContent.copy.heroLocation}</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[.14em] text-gold-light">{siteContent.copy.portraitCaption}</p>
           </div>
           <a href="#about" className="absolute right-0 top-[22%] hidden h-12 w-12 place-items-center rounded-full border border-gold/30 bg-navy-light text-gold-light transition hover:scale-105 sm:grid" aria-label={siteContent.copy.learnAboutAdvocate}>
             <ArrowUpRight size={20} aria-hidden="true" />

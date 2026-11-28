@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import { About } from './sections/About'
 import { Awareness } from './sections/Awareness'
 import { Contact } from './sections/Contact'
@@ -10,7 +11,7 @@ import { siteContent } from './data/siteContent'
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">{siteContent.copy.skipToContent}</a>
       <Navbar />
       <main id="main">
@@ -24,7 +25,7 @@ function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
-    </>
+    </MotionConfig>
   )
 }
 

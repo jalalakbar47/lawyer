@@ -66,6 +66,7 @@ export const siteContent = {
     heroBadge: 'Attorney at Law · DBA Bajaur',
     heroEyebrow: 'Principled advocacy. Personal attention.',
     heroImageAlt: 'Illustrated portrait placeholder for Advocate Azizul Haq Shatikhail',
+    portraitCaption: 'Profile photo placeholder',
     heroLocation: 'Advocate · Bajaur, Pakistan',
     heroEducation: 'LLB (Hons), University of the Punjab',
     whatsappConsultation: 'WhatsApp consultation',
