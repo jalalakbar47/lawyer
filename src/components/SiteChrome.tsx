@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
-import { Menu, X, Scale, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Scale, ArrowUpRight, PhoneCall } from 'lucide-react'
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
 import { navLinks, siteContent } from '../data/siteContent'
@@ -27,6 +27,7 @@ export function Navbar() {
     const desktopBreakpoint = window.matchMedia('(min-width: 1024px)')
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    document.body.dataset.mobileMenuOpen = 'true'
 
     const focusableElements = () => drawerRef.current?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
@@ -62,6 +63,7 @@ export function Navbar() {
     desktopBreakpoint.addEventListener('change', closeDrawerOnDesktop)
     return () => {
       document.body.style.overflow = previousOverflow
+      delete document.body.dataset.mobileMenuOpen
       window.removeEventListener('keydown', handleKeyDown)
       desktopBreakpoint.removeEventListener('change', closeDrawerOnDesktop)
       if (menuButton?.getClientRects().length) menuButton.focus()
@@ -75,13 +77,13 @@ export function Navbar() {
         className="absolute inset-x-0 top-0 z-10 h-[2px] origin-left bg-gradient-to-r from-[#a77c19] via-[#dfc477] to-[#a77c19]"
         style={{ scaleX: scrollProgress }}
       />
-      <div className="section-wrap flex h-[76px] items-center justify-between">
+      <div className="section-wrap flex h-14 items-center justify-between lg:h-[76px]">
         <a href="#top" className="flex items-center gap-3" aria-label={siteContent.copy.firmHome}>
-          <span className="grid h-10 w-10 place-items-center rounded-full border border-gold/50 text-gold-light">
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-gold/50 text-gold-light lg:h-10 lg:w-10">
             <Scale size={19} aria-hidden="true" />
           </span>
           <span className="leading-tight">
-            <span className="block font-display text-sm text-ivory sm:text-base">{siteContent.firm}</span>
+            <span className="block font-display text-base text-ivory">{siteContent.firm}</span>
             <span className="mobile-brand-subtitle mt-1 block text-[9px] uppercase tracking-[.19em] text-slate-400 sm:text-[10px]">{siteContent.firmDescription}</span>
           </span>
         </a>
@@ -96,13 +98,13 @@ export function Navbar() {
         <button
           ref={menuButtonRef}
           type="button"
-          className="relative z-[70] grid h-11 w-11 place-items-center rounded-full border border-slate-900/15 bg-white/70 text-ivory transition hover:border-gold/50 hover:bg-gold/5 lg:hidden"
+          className="relative z-[70] grid h-10 w-10 place-items-center rounded-full border border-slate-900/15 bg-white/70 text-ivory transition hover:border-gold/50 hover:bg-gold/5 lg:hidden"
           aria-label={menuOpen ? siteContent.copy.closeNavigation : siteContent.copy.openNavigation}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
       <AnimatePresence>
@@ -117,28 +119,26 @@ export function Navbar() {
               if (event.target === event.currentTarget) setMenuOpen(false)
             }}
           >
-            <div className="absolute inset-0 bg-[#172235]/35 backdrop-blur-[2px]" />
             <motion.section
               ref={drawerRef}
               id="mobile-navigation"
               role="dialog"
               aria-modal="true"
               aria-label={siteContent.copy.mobileNavigation}
-              className="absolute inset-x-0 top-[76px] max-h-[calc(100dvh-76px)] overflow-y-auto border-y border-gold/20 bg-[#fffefa] px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-5 shadow-[0_24px_50px_rgba(32,42,57,.14)] sm:px-8"
+              className="absolute inset-x-0 top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-y border-gold/20 bg-[#fffefa] px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 shadow-[0_24px_50px_rgba(32,42,57,.14)] sm:px-6"
               initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
             >
-              <div className="mx-auto grid w-full max-w-6xl gap-6 md:grid-cols-[1fr_auto] md:items-center">
+              <div className="mx-auto grid w-full max-w-6xl gap-4 md:grid-cols-[1fr_auto] md:items-center">
                 <nav aria-label={siteContent.copy.mobileNavigation}>
-                  <p className="eyebrow mb-3">{siteContent.copy.mobileNavigation}</p>
-                  <ul className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className="grid">
                   {navLinks.map((link, index) => (
                     <li key={link.href}>
                       <motion.a
                         href={link.href}
-                        className="group flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-medium text-slate-300 transition hover:bg-gold/5 hover:text-ivory focus-visible:bg-gold/5 sm:text-base"
+                        className="group flex min-h-0 items-center justify-between border-b border-slate-900/10 px-1 py-3 text-base font-medium text-slate-300 transition hover:bg-gold/5 hover:text-ivory focus-visible:bg-gold/5"
                         initial={{ opacity: 0, y: prefersReducedMotion ? 0 : -5 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: prefersReducedMotion ? 0 : 0.025 * index, duration: prefersReducedMotion ? 0 : 0.16 }}
@@ -151,9 +151,9 @@ export function Navbar() {
                   ))}
                   </ul>
                 </nav>
-                <div className="border-t border-slate-900/10 pt-4 md:w-64 md:border-l md:border-t-0 md:pl-6 md:pt-0">
-                  <p className="mb-4 text-sm leading-6 text-slate-400">{siteContent.tagline}</p>
-                  <a className="gold-gradient flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-bold text-[#211a09] transition hover:brightness-105" href="#contact" onClick={() => setMenuOpen(false)}>
+                <div className="border-t border-slate-900/10 pt-3 md:w-64 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                  <p className="mb-3 text-sm leading-6 text-slate-400">{siteContent.tagline}</p>
+                  <a className="gold-gradient flex h-11 items-center justify-center rounded-full px-5 text-sm font-bold text-[#211a09] transition hover:brightness-105" href="#contact" onClick={() => setMenuOpen(false)}>
                   {siteContent.copy.freeConsultation}
                   <ArrowUpRight className="ml-1" size={15} aria-hidden="true" />
                   </a>
@@ -169,22 +169,22 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-900/10 pb-8 pt-12">
+    <footer className="border-t border-slate-900/10 pb-24 pt-8 md:pb-8 md:pt-12">
       <div className="section-wrap">
-        <div className="grid gap-8 pb-9 md:grid-cols-[1.2fr_1fr]">
-          <div>
+        <div className="grid gap-6 pb-7 md:grid-cols-[1.2fr_1fr] md:gap-8 md:pb-9">
+          <div className="text-center md:text-left">
             <a href="#top" className="font-display text-xl text-ivory">{siteContent.firm}</a>
             <p className="mt-2 text-xs uppercase tracking-[.17em] text-slate-500">{siteContent.firmDescription}</p>
-            <p className="mt-4 max-w-md text-sm leading-6 text-slate-400">{siteContent.tagline}</p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-400 md:mx-0 md:mt-4">{siteContent.tagline}</p>
           </div>
-          <div className="md:text-right">
+          <div className="text-center md:text-right">
             <p className="text-xs font-semibold uppercase tracking-[.16em] text-slate-400">{siteContent.copy.connect}</p>
-            <div className="mt-3 flex flex-wrap gap-3 md:justify-end">
+            <div className="mt-3 flex flex-wrap justify-center gap-3 md:justify-end">
               {siteContent.socials.map((social) => {
                 const Icon = socialIcons[social.name]
                 return (
-                  <a key={social.href} href={social.href} target="_blank" rel="noreferrer" aria-label={`${social.name}: ${social.label}`} className="flex items-center gap-2 rounded-full border border-slate-900/10 px-3 py-2 text-xs text-slate-300 transition hover:border-gold/50 hover:text-gold-light">
-                    <Icon size={13} aria-hidden="true" /> {social.label}
+                  <a key={social.href} href={social.href} target="_blank" rel="noreferrer" aria-label={`${social.name}: ${social.label}`} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/10 text-xs text-slate-300 transition hover:border-gold/50 hover:text-gold-light md:h-auto md:w-auto md:gap-2 md:px-3 md:py-2">
+                    <Icon size={16} aria-hidden="true" /> <span className="footer-social-label hidden md:inline">{social.label}</span>
                   </a>
                 )
               })}
@@ -216,17 +216,27 @@ export function FloatingWhatsApp() {
   }, [])
 
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={siteContent.copy.chatWithUs}
-      aria-hidden={footerVisible}
-      tabIndex={footerVisible ? -1 : 0}
-      className={`whatsapp-pulse group fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/20 transition hover:scale-105 sm:right-8 ${footerVisible ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
-    >
-      <FaWhatsapp size={27} aria-hidden="true" />
-      <span className="pointer-events-none absolute right-[calc(100%+12px)] whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#202a39] opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">{siteContent.copy.chatWithUs}</span>
-    </a>
+    <>
+      <div className="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 items-center gap-2 bg-[#202a39] px-4 pt-1.5 pb-[env(safe-area-inset-bottom)] text-white shadow-[0_-8px_24px_rgba(32,42,57,.16)] md:hidden" style={{ height: 'calc(3.5rem + env(safe-area-inset-bottom))' }}>
+        <a href={siteContent.phones[0].href} className="flex h-10 items-center justify-center gap-2 rounded-xl border border-white/30 text-sm font-semibold text-white">
+          <PhoneCall size={17} aria-hidden="true" /> {siteContent.copy.callNow}
+        </a>
+        <a href={href} target="_blank" rel="noreferrer" className="flex h-10 items-center justify-center gap-2 rounded-xl bg-[#25D366] text-sm font-semibold text-white">
+          <FaWhatsapp size={18} aria-hidden="true" /> WhatsApp
+        </a>
+      </div>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={siteContent.copy.chatWithUs}
+        aria-hidden={footerVisible}
+        tabIndex={footerVisible ? -1 : 0}
+        className={`whatsapp-pulse group fixed bottom-6 right-6 z-40 hidden h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/20 transition hover:scale-105 md:grid ${footerVisible ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+      >
+        <FaWhatsapp size={27} aria-hidden="true" />
+        <span className="pointer-events-none absolute right-[calc(100%+12px)] whitespace-nowrap rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#202a39] opacity-0 shadow-lg transition group-hover:opacity-100 group-focus-visible:opacity-100">{siteContent.copy.chatWithUs}</span>
+      </a>
+    </>
   )
 }
